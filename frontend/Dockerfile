@@ -1,4 +1,7 @@
 FROM node:24-alpine AS build
+ENV NODE_OPTIONS=--max-old-space-size=1536 \
+    NG_BUILD_MAX_WORKERS=1 \
+    NG_BUILD_PARALLEL_TS=0
 WORKDIR /src/frontend
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci
