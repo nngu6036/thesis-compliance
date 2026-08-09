@@ -1,0 +1,3 @@
+@import "tailwindcss";
+:root { --background: #f8f6f0; --foreground: #102b48; }
+html, body { min-height: 100%; margin: 0; background: var(--background); }

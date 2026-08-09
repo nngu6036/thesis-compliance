@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-ink-50 text-ink-900 font-sans antialiased;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: theme('colors.ink.300') transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  *::-webkit-scrollbar-thumb {
+    @apply bg-ink-200 rounded-full border-2 border-transparent bg-clip-padding;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    @apply bg-ink-300;
+  }
+}
+
+@layer components {
+  .focus-ring {
+    @apply outline-none focus-visible:ring-2 focus-visible:ring-brand-500/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white;
+  }
+  .ghost-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .ghost-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-ink-200;
+    border: none;
+  }
+}
+
+@layer utilities {
+  .shimmer-bg {
+    background: linear-gradient(
+      90deg,
+      rgba(16, 22, 40, 0.04) 25%,
+      rgba(16, 22, 40, 0.08) 37%,
+      rgba(16, 22, 40, 0.04) 63%
+    );
+    background-size: 200% 100%;
+  }
+  .paper-grain {
+    background-image:
+      radial-gradient(circle at 25% 15%, rgba(0, 0, 0, 0.012) 0%, transparent 40%),
+      radial-gradient(circle at 75% 80%, rgba(0, 0, 0, 0.012) 0%, transparent 40%);
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+}

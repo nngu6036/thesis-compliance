@@ -1,0 +1,13 @@
+.git
+.angular
+.next
+.wrangler
+.sites-runtime
+backend/.venv
+backend/data
+dist
+node_modules
+public/admin
+__pycache__
+*.pyc
+

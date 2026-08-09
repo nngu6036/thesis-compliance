@@ -1,0 +1,33 @@
+name: thesis-guideline
+
+services:
+  api:
+    image: thesis-guideline-api
+    build:
+      context: ../backend
+    environment:
+      DATABASE_URL: sqlite:////data/guidelines.db
+      DATA_DIR: /data
+      UPLOAD_DIR: /data/uploads
+      CORS_ORIGINS: http://localhost:8080
+      MAX_UPLOAD_BYTES: 20971520
+    volumes:
+      - guideline_data:/data
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+
+  web:
+    image: thesis-guideline-web
+    build:
+      context: ..
+      dockerfile: frontend/Dockerfile
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+
+volumes:
+  guideline_data:
